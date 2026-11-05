@@ -46,8 +46,8 @@ export default function DevPage() {
           <Swatch name="accent-soft" hex="#FFE4D9" className="bg-accent-soft" />
           <Swatch name="success-soft" hex="#DCEFE3" className="bg-success-soft" />
           <Swatch name="text-muted" hex="#6E6759" className="bg-text-muted" />
-          <Swatch name="text-accent" hex="#E8461A" className="bg-text-accent" />
-          <Swatch name="text-success" hex="#2E7D57" className="bg-text-success" />
+          <Swatch name="text-accent" hex="#C0370F" className="bg-text-accent" />
+          <Swatch name="text-success" hex="#256B49" className="bg-text-success" />
           <Swatch name="border" hex="#E4DCCB" className="bg-border" />
         </div>
       </Section>
@@ -76,7 +76,7 @@ export default function DevPage() {
           <div className="rounded-lg bg-paper p-6 ring-1 ring-border">
             <Logo />
           </div>
-          <div className="rounded-lg bg-ink p-6">
+          <div className="on-dark rounded-lg bg-ink p-6">
             <Logo variant="inverse" />
           </div>
         </div>
@@ -97,13 +97,13 @@ export default function DevPage() {
           <Button variant="dark">Copiar texto</Button>
           <Button disabled>Deshabilitado</Button>
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-4 rounded-lg bg-ink p-6">
+        <div className="on-dark mt-6 flex flex-wrap items-center gap-4 rounded-lg bg-ink p-6">
           <Button href="/login" variant="light">
             Light sobre oscuro
           </Button>
           <Button href="/login">Pasar a Pro</Button>
         </div>
-        <div className="focus-ring-ink mt-6 flex flex-wrap items-center gap-4 rounded-lg bg-accent p-6">
+        <div className="mt-6 flex flex-wrap items-center gap-4 rounded-lg bg-accent p-6">
           <Button href="/login" variant="dark">
             Probar Gancho gratis
           </Button>
