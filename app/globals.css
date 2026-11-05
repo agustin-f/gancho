@@ -105,9 +105,17 @@
     font-family: var(--font-display);
   }
 
-  /* Foco visible y consistente en todo lo interactivo */
+  /*
+   * Foco visible y consistente en todo lo interactivo.
+   * Sobre fondos naranja se redefine --focus-ring (ver .focus-ring-ink) para
+   * que el anillo no se pierda contra el fondo.
+   */
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--focus-ring, var(--color-accent));
     outline-offset: 3px;
   }
+}
+
+@utility focus-ring-ink {
+  --focus-ring: var(--color-ink);
 }
