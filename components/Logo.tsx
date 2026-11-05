@@ -12,7 +12,7 @@ export function Logo({ variant = "default", className = "" }: LogoProps) {
   const inverse = variant === "inverse";
 
   return (
-    <span className={`inline-flex items-center gap-[11px] ${className}`}>
+    <span className={`inline-flex items-center gap-[9px] ${className}`}>
       <svg
         width="36"
         height="36"
@@ -38,7 +38,7 @@ export function Logo({ variant = "default", className = "" }: LogoProps) {
         </g>
       </svg>
       <span
-        className={`font-display text-[24px] leading-none font-semibold tracking-[-0.25px] ${
+        className={`font-display text-[24px] leading-none font-bold tracking-[0.25px] ${
           inverse ? "text-paper" : "text-ink"
         }`}
       >

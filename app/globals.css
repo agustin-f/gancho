@@ -24,6 +24,8 @@
   --color-text-accent: #e8461a;
   --color-text-success: #2e7d57;
   --color-border: #e4dccb;
+  /* Tarjetas sobre secciones oscuras (medido del diseño, no estaba en la lista) */
+  --color-ink-raised: #272620;
 
   /* Radios */
   --radius-*: initial;
@@ -82,8 +84,24 @@
   font-style: italic;
   font-weight: 400;
   font-size: 1.1em;
-  letter-spacing: -0.02em;
-  color: var(--color-text-accent);
+  /* En secciones oscuras se pasa a accent con on-dark (ver abajo) */
+  color: var(--accent-word-color, var(--color-text-accent));
+}
+
+/* Contenedor de página: 1200px de contenido, gutter de 20px en mobile y 32px desde tablet */
+@utility container-page {
+  width: 100%;
+  max-width: 1264px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @variant md {
+    padding-inline: 32px;
+  }
+}
+
+/* Ajustes para secciones con fondo oscuro */
+@utility on-dark {
+  --accent-word-color: var(--color-accent);
 }
 
 @layer base {

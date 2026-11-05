@@ -6,7 +6,9 @@ import "./globals.css";
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  // Fuente variable con eje de tamaño óptico: en tamaños grandes el navegador
+  // usa letras más compactas (como en el diseño de Figma).
+  axes: ["opsz"],
   display: "swap",
 });
 

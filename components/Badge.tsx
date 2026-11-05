@@ -4,7 +4,8 @@ export type BadgeVariant = "accent" | "neutral" | "success" | "dark";
 
 const variants: Record<BadgeVariant, string> = {
   accent: "bg-accent-soft text-text-accent",
-  neutral: "border-border text-text-muted",
+  // Contorno por fuera (ring), como el "outside stroke" del diseño: no cambia el tamaño
+  neutral: "ring-1 ring-border text-text-muted",
   success: "bg-success-soft text-text-success",
   dark: "bg-ink text-paper",
 };
@@ -18,7 +19,7 @@ type BadgeProps = {
 export function Badge({ variant = "accent", className = "", children }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-pill border border-transparent px-3 py-[5px] text-label whitespace-nowrap ${variants[variant]} ${className}`}
+      className={`inline-flex items-center rounded-pill px-3 py-1.5 text-label whitespace-nowrap ${variants[variant]} ${className}`}
     >
       {children}
     </span>

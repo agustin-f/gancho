@@ -13,7 +13,7 @@ type ProposalBlockProps = {
 /** Un párrafo de la propuesta generada: badge con su función + el texto. */
 export function ProposalBlock({ step, title, children, className = "" }: ProposalBlockProps) {
   return (
-    <div className={`flex flex-col items-start gap-1.5 ${className}`}>
+    <div className={`flex flex-col items-start gap-2 ${className}`}>
       <Badge variant="accent">
         {step} · {title}
       </Badge>
