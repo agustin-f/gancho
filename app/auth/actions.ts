@@ -113,7 +113,8 @@ export async function signup(_prev: AuthFormState, formData: FormData): Promise<
 
 export async function logout() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  // scope "local": cierra la sesión de este navegador, no la de tus otros dispositivos
+  await supabase.auth.signOut({ scope: "local" });
   redirect("/login");
 }
 

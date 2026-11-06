@@ -170,8 +170,10 @@ await planIsLocked(a);
 await planIsLocked(b);
 await anonymousIsLocked();
 
-await a.client.auth.signOut();
-await b.client.auth.signOut();
+// scope "local": cierra solo la sesión de este script. Sin esto, signOut() cierra
+// la sesión de la cuenta en todos lados, incluido tu navegador.
+await a.client.auth.signOut({ scope: "local" });
+await b.client.auth.signOut({ scope: "local" });
 
 console.log(`\nResultado: ${passed} pruebas OK, ${failed} fallidas.`);
 console.log(failed === 0 ? "Cada cuenta solo puede ver y modificar sus propios datos. 🔒" : "Hay fallas: pasame esta salida.");

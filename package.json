@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3100",
     "lint": "eslint",
-    "verificar:rls": "node --env-file=.env.local scripts/verificar-aislamiento.mjs"
+    "verificar:rls": "node --env-file=.env.local scripts/verificar-aislamiento.mjs",
+    "verificar:limite": "node --env-file=.env.local scripts/verificar-limite.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

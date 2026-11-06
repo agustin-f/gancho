@@ -5,6 +5,9 @@ import { getSupabaseConfig } from "./config";
 /** Rutas que requieren sesión, y a dónde mandar a quien no la tiene. */
 const PROTECTED: Record<string, string> = {
   "/panel": "/login",
+  "/nueva": "/login",
+  "/historial": "/login",
+  "/propuestas": "/login",
   // Además de sesión, /restablecer exige que venga de un link de recuperación
   // (eso lo verifica la página, que puede leer el detalle del token).
   "/restablecer": "/recuperar?error=sin-link",

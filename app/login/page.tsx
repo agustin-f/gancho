@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 /** Mensajes que puede traer la URL al volver del link de confirmación */
 const ERRORS: Record<string, string> = {
   link: "No pudimos validar el link de confirmación. Probá ingresar; si no funciona, registrate de nuevo.",
+  sesion: "Tu sesión se cerró. Ingresá de nuevo para continuar.",
   "link-vencido":
     "El link de confirmación venció o ya se usó. Si ya confirmaste, ingresá; si no, registrate de nuevo para recibir uno nuevo.",
 };
