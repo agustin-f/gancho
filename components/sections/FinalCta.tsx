@@ -7,7 +7,7 @@ export function FinalCta() {
         <h2 id="cta-title" className="max-w-[740px] text-h2 lg:text-h1">
           Tu próxima propuesta puede estar lista en 30 segundos.
         </h2>
-        <Button href="/login" variant="dark" className="w-full shrink-0 md:w-auto md:self-start lg:self-auto">
+        <Button href="/registro" variant="dark" className="w-full shrink-0 md:w-auto md:self-start lg:self-auto">
           Probar Gancho gratis
         </Button>
       </div>

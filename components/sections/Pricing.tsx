@@ -1,26 +1,6 @@
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
-
-function Check({ tone }: { tone: "success" | "accent" }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`grid size-5 shrink-0 place-items-center rounded-pill ${
-        tone === "success" ? "bg-success-soft text-text-success" : "bg-accent/25 text-accent"
-      }`}
-    >
-      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-        <path
-          d="M1 4.2 3.6 6.6 9 1.2"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  );
-}
+import { CheckIcon } from "@/components/CheckIcon";
 
 type Plan = {
   name: string;
@@ -99,14 +79,14 @@ export function Pricing() {
             <ul className="mt-[26px] flex flex-col gap-3">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex items-center gap-3 text-body">
-                  <Check tone={plan.dark ? "accent" : "success"} />
+                  <CheckIcon tone={plan.dark ? "accent" : "success"} />
                   {feature}
                 </li>
               ))}
             </ul>
 
             <Button
-              href="/login"
+              href="/registro"
               variant={plan.cta.variant}
               fullWidth
               // El secundario lleva contorno por fuera: le dejamos ese aire extra arriba

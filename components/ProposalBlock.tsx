@@ -17,7 +17,7 @@ export function ProposalBlock({ step, title, children, className = "" }: Proposa
       <Badge variant="accent">
         {step} · {title}
       </Badge>
-      <p className="text-body text-ink">{children}</p>
+      <p className="text-body">{children}</p>
     </div>
   );
 }

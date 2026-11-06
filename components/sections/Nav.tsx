@@ -43,7 +43,7 @@ export function Nav() {
           <Button href="/login" variant="ghost">
             Ingresar
           </Button>
-          <Button href="/login">Probar gratis</Button>
+          <Button href="/registro">Probar gratis</Button>
         </div>
       </nav>
     </header>

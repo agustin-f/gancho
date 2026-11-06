@@ -84,7 +84,7 @@ export function Hero() {
         </p>
 
         <div className="mt-5 flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:mt-[30px]">
-          <Button href="/login">Generar mi primera propuesta</Button>
+          <Button href="/registro">Generar mi primera propuesta</Button>
           <Button href="#como-funciona" variant="secondary">
             Ver cómo funciona
           </Button>
