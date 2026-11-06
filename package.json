@@ -8,7 +8,9 @@
     "start": "next start -p 3100",
     "lint": "eslint",
     "verificar:rls": "node --env-file=.env.local scripts/verificar-aislamiento.mjs",
-    "verificar:limite": "node --env-file=.env.local scripts/verificar-limite.mjs"
+    "verificar:limite": "node --env-file=.env.local scripts/verificar-limite.mjs",
+    "verificar:pagos": "node --env-file=.env.local scripts/verificar-pagos.mjs",
+    "simular:renovacion": "node --env-file=.env.local scripts/simular-renovacion.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -16,7 +18,8 @@
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "stripe": "^23.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

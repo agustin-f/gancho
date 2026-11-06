@@ -8,6 +8,7 @@ const PROTECTED: Record<string, string> = {
   "/nueva": "/login",
   "/historial": "/login",
   "/propuestas": "/login",
+  "/plan": "/login",
   // Además de sesión, /restablecer exige que venga de un link de recuperación
   // (eso lo verifica la página, que puede leer el detalle del token).
   "/restablecer": "/recuperar?error=sin-link",

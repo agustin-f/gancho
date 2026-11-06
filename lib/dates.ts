@@ -47,3 +47,15 @@ export function formatRelative(iso: string, now = new Date()) {
 export function formatLong(iso: string) {
   return longDate.format(new Date(iso));
 }
+
+const dateOnly = new Intl.DateTimeFormat("es-AR", {
+  timeZone: APP_TIME_ZONE,
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** "6 de diciembre de 2026" (para fechas de cobro) */
+export function formatDate(iso: string) {
+  return dateOnly.format(new Date(iso));
+}

@@ -9,8 +9,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/panel", label: "Panel", match: ["/panel"] },
   { href: "/nueva", label: "Nueva propuesta", match: ["/nueva"] },
   { href: "/historial", label: "Historial", match: ["/historial", "/propuestas"] },
-  // Llega con Stripe (Etapa 4): se muestra, pero no es un link
-  { label: "Plan y facturación", soon: true },
+  { href: "/plan", label: "Plan y facturación", match: ["/plan"] },
 ];
 
 type NavListProps = {
