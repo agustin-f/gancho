@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
   if (!code) return go("/recuperar", { error: "link-invalido" });
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
     console.error("[auth/recuperacion]", error.code, error.message);
@@ -42,13 +42,7 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  // TEMPORAL (para la primera prueba): confirma cómo marca Supabase esta sesión.
-  // Solo muestra los nombres de los métodos, nunca tokens. Se borra después de verificarlo.
-  if (process.env.NODE_ENV === "development") {
-    const { data: claims } = await supabase.auth.getClaims();
-    const methods = (claims?.claims.amr ?? []).map((e) => (typeof e === "string" ? e : e.method));
-    console.info("[auth/recuperacion] amr:", methods.join(", ") || "(vacío)", "| user:", Boolean(data.user));
-  }
-
+  // La sesión queda marcada con amr "recovery" (verificado con un email real):
+  // es lo que exige /restablecer (ver getRecoverySession en lib/auth.ts).
   return go("/restablecer");
 }
