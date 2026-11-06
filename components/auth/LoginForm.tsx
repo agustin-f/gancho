@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { login, type AuthFormState } from "@/app/auth/actions";
 import { Button } from "@/components/Button";
 import { TextField } from "@/components/TextField";
 import { FormError } from "./FormError";
+import { FormNotice } from "./FormNotice";
 
 type LoginFormProps = {
   initialError?: string;
@@ -20,11 +22,7 @@ export function LoginForm({ initialError, notice }: LoginFormProps) {
   return (
     <form action={action} noValidate className="mt-5 flex flex-col gap-[21px]">
       {/* Se oculta apenas hay un resultado nuevo del formulario */}
-      {notice && !state.values && (
-        <p role="status" className="rounded-md bg-success-soft px-3.5 py-3 text-small text-text-success">
-          {notice}
-        </p>
-      )}
+      {!state.values && <FormNotice message={notice} />}
       <TextField
         label="Email"
         name="email"
@@ -46,9 +44,16 @@ export function LoginForm({ initialError, notice }: LoginFormProps) {
         error={state.fieldErrors?.password}
       />
 
+      <Link
+        href="/recuperar"
+        className="self-end rounded-sm text-small text-text-accent underline-offset-2 hover:underline"
+      >
+        ¿Olvidaste tu contraseña?
+      </Link>
+
       <FormError message={state.error} />
 
-      <Button type="submit" fullWidth disabled={pending} className="mt-1">
+      <Button type="submit" fullWidth disabled={pending}>
         {pending ? "Ingresando…" : "Ingresar"}
       </Button>
     </form>

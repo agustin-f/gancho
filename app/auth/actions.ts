@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getRecoverySession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -12,10 +13,10 @@ import { createClient } from "@/lib/supabase/server";
 export type AuthFormState = {
   error?: string;
   /** Errores por campo, para mostrarlos debajo de cada input */
-  fieldErrors?: Partial<Record<"name" | "email" | "password", string>>;
+  fieldErrors?: Partial<Record<"name" | "email" | "password" | "confirm", string>>;
   /** Para no vaciar el formulario si hay error (nunca devolvemos la contraseña) */
   values?: { name?: string; email?: string };
-  /** Registro OK con confirmación pendiente */
+  /** Email enviado (registro o recuperación) */
   sentTo?: string;
 };
 
@@ -114,4 +115,77 @@ export async function logout() {
   const supabase = await createClient();
   await supabase.auth.signOut();
   redirect("/login");
+}
+
+// ---------------------------------------------------------------------------
+// Recuperar contraseña
+// ---------------------------------------------------------------------------
+
+/** Paso 1: mandar el link de recuperación. */
+export async function requestPasswordReset(
+  _prev: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const email = text(formData, "email").toLowerCase();
+  if (!EMAIL_RE.test(email)) {
+    return { fieldErrors: { email: "Ingresá un email válido." }, values: { email } };
+  }
+
+  const origin = (await headers()).get("origin") ?? "http://localhost:3100";
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    // Tiene que estar en Redirect URLs de Supabase
+    redirectTo: `${origin}/auth/recuperacion`,
+  });
+
+  if (error) {
+    // El límite de envíos aplica igual exista o no la cuenta: avisarlo no revela nada.
+    if (error.code === "over_email_send_rate_limit" || error.code === "over_request_rate_limit") {
+      return { error: RATE_LIMIT, values: { email } };
+    }
+    // Cualquier otro error se registra en el servidor, pero el usuario ve lo
+    // mismo que si todo saliera bien: así nadie puede averiguar qué emails tienen cuenta.
+    console.error("[recuperar]", error.code, error.message);
+  }
+
+  return { sentTo: email };
+}
+
+/** Paso 2: guardar la contraseña nueva (solo con sesión de recuperación). */
+export async function updatePassword(
+  _prev: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  // Se vuelve a verificar acá: la página no alcanza, una acción se puede llamar directo.
+  if (!(await getRecoverySession())) redirect("/recuperar?error=sesion-vencida");
+
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  const fieldErrors: AuthFormState["fieldErrors"] = {};
+  if (password.length < MIN_PASSWORD)
+    fieldErrors.password = `Usá al menos ${MIN_PASSWORD} caracteres.`;
+  else if (password.length > 72) fieldErrors.password = "Usá 72 caracteres como máximo.";
+  if (!confirm) fieldErrors.confirm = "Repetí la contraseña.";
+  else if (confirm !== password) fieldErrors.confirm = "Las contraseñas no coinciden.";
+  if (Object.keys(fieldErrors).length) return { fieldErrors };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password });
+
+  if (error) {
+    const messages: Record<string, string> = {
+      same_password: "Esa es tu contraseña actual. Elegí una distinta.",
+      weak_password: "Esa contraseña es muy fácil de adivinar. Probá con otra más larga.",
+      over_request_rate_limit: RATE_LIMIT,
+    };
+    if (!error.code || !messages[error.code]) console.error("[restablecer]", error.code, error.message);
+    return { error: messages[error.code ?? ""] ?? GENERIC };
+  }
+
+  // Cerramos la sesión en los demás dispositivos: si alguien más tenía acceso
+  // a la cuenta (el motivo típico para cambiar la contraseña), lo pierde.
+  await supabase.auth.signOut({ scope: "others" });
+
+  redirect("/panel?aviso=contrasena");
 }

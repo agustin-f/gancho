@@ -1,16 +1,12 @@
 /**
  * Error general del formulario. role="alert" hace que el lector de pantalla
- * lo anuncie apenas aparece. El contenedor existe siempre (vacío si no hay
- * error) para que el anuncio funcione de forma confiable.
+ * lo anuncie apenas aparece. Sin mensaje no renderiza nada (ni ocupa espacio).
  */
 export function FormError({ message }: { message?: string }) {
+  if (!message) return null;
   return (
-    <div role="alert" aria-live="assertive">
-      {message && (
-        <p className="rounded-md bg-accent-soft px-3.5 py-3 text-small text-text-accent">
-          {message}
-        </p>
-      )}
-    </div>
+    <p role="alert" className="rounded-md bg-accent-soft px-3.5 py-3 text-small text-text-accent">
+      {message}
+    </p>
   );
 }

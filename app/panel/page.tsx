@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { logout } from "@/app/auth/actions";
+import { FormNotice } from "@/components/auth/FormNotice";
 import { Button } from "@/components/Button";
 import { Logo } from "@/components/Logo";
 import { getCurrentUser } from "@/lib/auth";
@@ -41,7 +42,23 @@ async function Greeting() {
   );
 }
 
-export default function PanelPage() {
+const NOTICES: Record<string, string> = {
+  contrasena: "Contraseña actualizada. Cerramos tu sesión en los demás dispositivos.",
+};
+
+/** Aviso que llega por la URL (ej. ?aviso=contrasena). Solo textos propios. */
+async function Notice({ searchParams }: Pick<PageProps<"/panel">, "searchParams">) {
+  const { aviso } = await searchParams;
+  const message = typeof aviso === "string" ? NOTICES[aviso] : undefined;
+  if (!message) return null;
+  return (
+    <div className="mb-8 max-w-[560px]">
+      <FormNotice message={message} />
+    </div>
+  );
+}
+
+export default function PanelPage({ searchParams }: PageProps<"/panel">) {
   return (
     <div className="min-h-dvh">
       <header>
@@ -62,6 +79,9 @@ export default function PanelPage() {
       </header>
 
       <main id="contenido" className="container-page pt-12 pb-24 lg:pt-20">
+        <Suspense fallback={null}>
+          <Notice searchParams={searchParams} />
+        </Suspense>
         <Suspense
           fallback={<p className="text-body text-text-muted">Cargando tu panel…</p>}
         >

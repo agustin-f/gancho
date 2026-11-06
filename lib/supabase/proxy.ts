@@ -2,10 +2,15 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "./config";
 
-/** Rutas que requieren sesión. */
-const PROTECTED = ["/panel"];
+/** Rutas que requieren sesión, y a dónde mandar a quien no la tiene. */
+const PROTECTED: Record<string, string> = {
+  "/panel": "/login",
+  // Además de sesión, /restablecer exige que venga de un link de recuperación
+  // (eso lo verifica la página, que puede leer el detalle del token).
+  "/restablecer": "/recuperar?error=sin-link",
+};
 /** Rutas que no tienen sentido con sesión iniciada (te manda al panel). */
-const GUEST_ONLY = ["/login", "/registro"];
+const GUEST_ONLY = ["/login", "/registro", "/recuperar"];
 
 const matches = (path: string, list: string[]) =>
   list.some((p) => path === p || path.startsWith(`${p}/`));
@@ -54,17 +59,19 @@ export async function updateSession(request: NextRequest) {
   const isLoggedIn = Boolean(data?.claims?.sub);
   const path = request.nextUrl.pathname;
 
-  const redirectTo = (pathname: string) => {
+  const redirectTo = (destination: string) => {
+    const [pathname, search = ""] = destination.split("?");
     const target = request.nextUrl.clone();
     target.pathname = pathname;
-    target.search = "";
+    target.search = search;
     const redirect = NextResponse.redirect(target);
     // Conservamos las cookies renovadas para no perder la sesión en el salto
     response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
     return redirect;
   };
 
-  if (!isLoggedIn && matches(path, PROTECTED)) return redirectTo("/login");
+  const protectedRoute = Object.keys(PROTECTED).find((p) => matches(path, [p]));
+  if (!isLoggedIn && protectedRoute) return redirectTo(PROTECTED[protectedRoute]);
   if (isLoggedIn && matches(path, GUEST_ONLY)) return redirectTo("/panel");
 
   return response;
