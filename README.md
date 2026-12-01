@@ -5,7 +5,7 @@
 Gancho ayuda a freelancers de Workana y Fiverr a escribir propuestas específicas y consistentes, con un método de 4 partes incorporado al producto: gancho, comprensión del problema, solución y valor, y cierre.
 
 🔗 **Demo en vivo:** [gancho-delta.vercel.app](https://gancho-delta.vercel.app)
-📐 **Caso de Product Design:** [Behance](https://www.behance.net/afarisano)
+📐 **Caso de Product Design:** [Gancho en Behance](https://www.behance.net/gallery/259310107/Gancho-Product-Design-de-datos-reales-a-MVP)
 
 > Proyecto de portfolio. La generación usa plantillas (IA simulada) y los pagos funcionan en modo prueba de Stripe: podés probar el plan Pro con la tarjeta `4242 4242 4242 4242`.
 
