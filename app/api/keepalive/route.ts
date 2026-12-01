@@ -11,7 +11,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
  * Seguridad: si existe la variable CRON_SECRET, Vercel manda
  * "Authorization: Bearer <CRON_SECRET>" y la ruta rechaza cualquier otra llamada.
  */
-export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
